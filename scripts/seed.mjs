@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { digest, articleDir, manifestDir } from './contract.mjs';
-const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.invalid';
+const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.royuki144.workers.dev';
 if (new URL(origin).origin !== origin || !origin.startsWith('https://')) throw Error('Expected exact HTTPS origin');
 const slug = 'lab-baseline';
 const publicationId = digest({workspaceId:'lab-seed',accountId:'lab-seed',materialId:'baseline'});

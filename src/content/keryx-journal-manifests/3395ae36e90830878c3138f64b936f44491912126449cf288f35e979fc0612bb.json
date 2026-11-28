@@ -1,10 +1,10 @@
 {
   "schema": "keryx.site.assets.v1",
   "publicationId": "3395ae36e90830878c3138f64b936f44491912126449cf288f35e979fc0612bb",
-  "versionHash": "87d759ffd5bc95c1bf67d1d66824a2709aae3278526e56010e3ddf20f5007428",
+  "versionHash": "bfc6da64925241d76fc62d08023e490901c6ae47750570d4b0990b8a1e0aaee1",
   "path": "src/content/journal/lab-baseline.md",
-  "canonicalUrl": "https://keryx-lab.invalid/journal/lab-baseline/",
-  "articleHash": "d3ae6dd1c5fe4159effdb1c62c71b21a31d38cf4a512d9a66c019adfbffb658d",
+  "canonicalUrl": "https://keryx-lab.royuki144.workers.dev/journal/lab-baseline/",
+  "articleHash": "6a221429a6f2c738fd4c8bda0da59cdee1ff18c75684fbc984af4fd7e4c8237b",
   "assets": [],
-  "integrity": "97eff3d04f79dd2374ec613733f6ceac740b7612820f8c8dd474ef1f16bf6a7e"
+  "integrity": "f22bc22b4e00c1acc459817260a465665ded63250211deadee063d1db9ba398c"
 }

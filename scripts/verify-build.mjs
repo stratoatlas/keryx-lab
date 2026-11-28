@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { articleDir, manifestDir, validateArticle } from './contract.mjs';
-const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.invalid';
+const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.royuki144.workers.dev';
 assert.equal(new URL(origin).origin,origin); assert.ok(origin.startsWith('https://'));
 const manifests = new Map();
 for (const f of await readdir(manifestDir)) {
