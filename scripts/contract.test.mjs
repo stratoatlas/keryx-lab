@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import { articleDir, manifestDir, validateArticle } from './contract.mjs';
+const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.invalid';
+const article = await readFile(`${articleDir}/lab-baseline.md`,'utf8');
+const files = await readdir(manifestDir);
+const manifest = JSON.parse(await readFile(`${manifestDir}/${files.find(f=>f.endsWith('.json'))}`,'utf8'));
+test('baseline matches Keryx renderer hash contract',()=>assert.equal(validateArticle('lab-baseline',article,manifest,origin).id,manifest.publicationId));
+test('tampered article fails',()=>assert.throws(()=>validateArticle('lab-baseline',article+'tamper\n',manifest,origin)));
+test('wrong origin fails',()=>assert.throws(()=>validateArticle('lab-baseline',article,manifest,'https://different.invalid')));
+test('tampered manifest fails',()=>assert.throws(()=>validateArticle('lab-baseline',article,{...manifest,versionHash:'0'.repeat(64)},origin)));
