@@ -21,7 +21,7 @@ test('same identity update passes',()=>assert.equal(run(withFixture(),withFixtur
 test('unchanged and partial pair rejected',()=>{assert.throws(()=>run(withFixture(),withFixture()));assert.throws(()=>run(baseline,new Map([...baseline,[articlePath,'only article']])));});
 test('extra workflow, script or dependency change rejected',()=>{for(const p of ['.github/workflows/astro-build.yml','scripts/contract.mjs','package-lock.json'])assert.throws(()=>run(baseline,new Map([...withFixture(),[p,'tampered']])));});
 test('baseline deletion and deletion of pilot rejected',()=>{const h=withFixture();h.delete('README.md');assert.throws(()=>run(baseline,h));assert.throws(()=>run(withFixture(),baseline));});
-test('renamed identity rejected',()=>assert.throws(()=>run(withFixture(),withFixture('Changed.\n','b'.repeat(64))));
+test('renamed identity rejected',()=>{ assert.throws(()=>run(withFixture(),withFixture('Changed.\n','b'.repeat(64)))); });
 test('bad manifest and tampered article rejected',()=>{for(const p of [articlePath,manifestPath]){const h=withFixture();h.set(p,h.get(p)+'tampered');assert.throws(()=>run(baseline,h));}});
 test('symlink, executable and gitlink rejected',()=>{for(const mode of ['120000','100755','160000']){const h=withFixture(),t=tree(h);t.get(articlePath).mode=mode;assert.throws(()=>inspect(tree(baseline),t,p=>baseline.get(p),p=>h.get(p)));}});
 test('duplicate manifest rejected',()=>{const other='src/content/keryx-journal-manifests/'+'c'.repeat(64)+'.json';const a=new Map([...baseline,[other,JSON.stringify({path:articlePath,publicationId:'c'.repeat(64)})]]);assert.throws(()=>run(a,new Map([...a,...fixture()])));});
