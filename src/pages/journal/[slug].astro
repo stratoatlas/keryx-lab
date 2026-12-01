@@ -1,0 +1,10 @@
+---
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  return (await getCollection('journal')).map(entry => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<html lang={d.language}><head><meta charset="utf-8"/><meta name="robots" content="noindex, nofollow"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{d.title}</title><meta name="description" content={d.summary}/><link rel="canonical" href={d.canonical_url}/><meta name="keryx-publication-id" content={d.keryx_material_id}/><meta name="keryx-version-hash" content={d.keryx_version_hash}/></head><body><main><a href="/">Keryx Lab</a><article><h1>{d.title}</h1><p>{d.summary}</p><Content /></article></main></body></html>

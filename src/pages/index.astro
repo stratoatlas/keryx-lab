@@ -1,0 +1,5 @@
+---
+import { getCollection } from 'astro:content';
+const entries = await getCollection('journal');
+---
+<html lang="en"><head><meta charset="utf-8"/><meta name="robots" content="noindex, nofollow"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Keryx Lab</title></head><body><main><h1>Keryx Lab</h1><p>Isolated synthetic publication fixtures. Not a production website.</p><ul>{entries.map(entry => <li><a href={`/journal/${entry.data.slug}/`}>{entry.data.title}</a></li>)}</ul></main></body></html>
