@@ -15,3 +15,8 @@ The dependency lockfile is committed. Run `npm.cmd ci`, `npm.cmd test`, and `npm
 - HTML: exactly one canonical and `keryx-publication-id`, `keryx-version-hash` marker; generated `_headers` contains corresponding `X-Keryx-Material`, `X-Keryx-Version`, and `Link`. Header application by the selected host must be verified independently. The current validation script matches Keryx's fixed JSON field order/hash contract. Raw HTML and media are excluded in this first text-only baseline.
 - Separate trusted deployment process, scoped staging credentials only, verify exact merge SHA and artifact, no automatic production deploy. Cloudflare Access must restrict every reachable hostname before enabling serving. `noindex`/robots is not access control.
 - Before live transport: require authoritative repo/ref/tree/diff/PR/check/deployment evidence; confirm a path allowlist in a trusted independent CI check (the baseline workflow is only a build check, not a complete PR policy). No deploy secrets in PR workflows. Do not use the fixture endpoint as public auth.
+
+
+## Validation scope
+
+Every change proposed to `staging` must pass the `astro-build` workflow on the current pull request head. The workflow runs `npm ci`, the synthetic contract tests, and the static Astro build. It does not deploy. Deployment is a separate owner-controlled step after merge and exact-SHA verification.
