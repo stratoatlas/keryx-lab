@@ -1,0 +1,9 @@
+# Publication policy v1 — Lab only
+
+Bootstrap PR: the new policy job is expected to reject this infrastructure change; it is not required yet. Review the infrastructure diff, require astro-build (including policy unit tests), then owner merges. Do not add the new required check until an actual allowed pilot PR passes from the trusted base.
+
+Scope: same repository ID 1475829762, staging base, keryx/ branch, one dedicated pilot slug keryx-lab-example, one matching manifest. Full tree comparison; no deletion, rename, mode change, symlink, gitlink or unrelated paths. Existing baseline stays intact. No assets. The trusted base script reads Git blobs, never executes head code. The regular build still runs separately on the proposed merge. This is an integrity gate, not a proof of human approval, source confidentiality, or comprehensive Markdown sanitization.
+
+Before App installation: require one review, dismiss stale reviews, require approval of latest reviewable push, no bypass, protect main separately, require both checks with GitHub Actions source. App installation only this Lab repo, Contents write and Pull requests write, Metadata read, Actions/Checks read if needed; no Workflows, Administration, Checks/Statuses write, secrets, deployments, or Cloudflare credentials. The owner must be able to approve a bot-authored PR. Do not use this App for infrastructure changes. Maintenance policy changes require a separate owner-controlled procedure, not an exemption based on branch name. On Free, this check is not an absolute repository-wide write ACL: other refs may still be writable, and GitHub Actions check identity is shared. Keep credentials separate; independently verify diffs and deployment in the promoter. No live App writes until both positive and negative enforcement tests pass.
+
+Deployment remains independent/manual from exact successful staging push artifact; PR artifacts are never deployable evidence.
