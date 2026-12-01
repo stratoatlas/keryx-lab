@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { articleDir, manifestDir, validateArticle } from './contract.mjs';
-const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.invalid';
+const origin = process.env.LAB_ORIGIN ?? 'https://keryx-lab.royuki144.workers.dev';
 const article = await readFile(`${articleDir}/lab-baseline.md`,'utf8');
 const files = await readdir(manifestDir);
 const manifest = JSON.parse(await readFile(`${manifestDir}/${files.find(f=>f.endsWith('.json'))}`,'utf8'));
